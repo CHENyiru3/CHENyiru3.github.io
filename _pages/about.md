@@ -6,7 +6,7 @@ subtitle:
 
 profile:
   align: right
-  image: cyr-2026.jpg
+  image: cyr-2026-12.jpg
   image_circular: false
   more_info: >
     <p>Yiru's Version: 2026/06/30</p>
