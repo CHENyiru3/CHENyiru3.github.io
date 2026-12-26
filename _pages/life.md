@@ -48,13 +48,42 @@ nav_order: 6
     </div>
   </section>
 
-  <section class="life-section-card life-section-text-only">
+  <section class="life-section-card life-section-stacked">
     <div class="life-section-copy">
       <p class="life-section-index">04</p>
       <h2>Gaming &amp; Technology</h2>
       <p>
         I used to spend more time playing games than I do now, but my interest has shifted toward the <strong>design philosophy</strong> and technical craft behind them. As a longtime Nintendo fan, I admire the way their work combines clarity, creativity, and careful user experience design.
       </p>
+    </div>
+    <div class="life-gaming-grid" aria-label="Featured games">
+      <figure class="life-gaming-card">
+        <div class="life-gaming-header">
+          <p class="life-gaming-kicker">Playing</p>
+        </div>
+        <div class="life-gaming-logo-tray">
+          <img
+            src="{{ '/assets/img/life/gaming-ocarina-of-time-logo.png' | relative_url }}"
+            alt="The Legend of Zelda: Ocarina of Time official title logo"
+            loading="lazy"
+          >
+        </div>
+        <figcaption class="life-gaming-title">The Legend of Zelda: Ocarina of Time (Remake)</figcaption>
+      </figure>
+      <figure class="life-gaming-card">
+        <div class="life-gaming-header">
+          <p class="life-gaming-kicker">Recently Beat</p>
+          <time class="life-gaming-date" datetime="2026-12-26">2026/12/26</time>
+        </div>
+        <div class="life-gaming-logo-tray">
+          <img
+            src="{{ '/assets/img/life/gaming-cyberpunk-2077-logo.png' | relative_url }}"
+            alt="Cyberpunk 2077 official title logo"
+            loading="lazy"
+          >
+        </div>
+        <figcaption class="life-gaming-title">Cyberpunk 2077</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -122,6 +151,86 @@ nav_order: 6
 .life-section-text-only {
   grid-template-columns: 1fr;
 }
+.life-section-stacked {
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+  padding: 1.25rem;
+}
+.life-section-stacked .life-section-copy {
+  max-width: 52rem;
+}
+.life-gaming-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+.life-gaming-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.95rem 1rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  background: var(--global-bg-color);
+}
+.life-gaming-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.life-gaming-kicker {
+  margin: 0;
+  color: var(--global-theme-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.life-gaming-date {
+  color: var(--global-text-color-light);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.life-gaming-logo-tray {
+  height: 7.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.35rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.08)),
+    #2c3237;
+}
+html[data-theme="dark"] .life-gaming-logo-tray {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.08)),
+    var(--global-code-bg-color);
+}
+.life-gaming-logo-tray img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
+}
+.life-gaming-title {
+  margin: 0;
+  color: var(--global-text-color);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
 .life-section-copy h2 {
   margin: 0 0 0.65rem;
   font-size: 1.25rem;
@@ -171,6 +280,11 @@ nav_order: 6
 }
 @media (max-width: 767px) {
   .life-section-card {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .life-gaming-grid {
     grid-template-columns: 1fr;
   }
 }
