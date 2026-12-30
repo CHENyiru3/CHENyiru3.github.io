@@ -1016,6 +1016,11 @@ ninja.data = [{
           description: "",
           section: "Research_radar",handler: () => {
               window.location.href = "/research-radar/2026-12-30/";
+            },},{id: "research_radar-research-radar-2026-12-31",
+          title: 'Research Radar — 2026-12-31',
+          description: "",
+          section: "Research_radar",handler: () => {
+              window.location.href = "/research-radar/2026-12-31/";
             },},{
         id: 'social-email',
         title: 'email',
